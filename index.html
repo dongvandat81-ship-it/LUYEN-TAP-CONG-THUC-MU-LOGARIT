@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chủ đề 01 (Phần Bài Tập): Luyện Tập Lũy Thừa & Lôgarit - Phiếu Học Tập Tương Tác</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- KaTeX (Không dùng defer để tương thích tốt trên trình duyệt nhúng Zalo/Mobile) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Chart.js cho Phòng thí nghiệm đồ thị -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- QRCode.js cho tạo mã QR tự động -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Tone.js cho hiệu ứng âm thanh -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Hiệu ứng thẻ lật 3D (Flashcards) */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+      min-height: 158px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 158px;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Thanh cuộn đẹp */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Tinh chỉnh hiển thị KaTeX */
+    .katex {
+      font-size: 1.05em;
+    }
+
+    /* Kiểu nút lựa chọn trắc nghiệm & phản xạ */
+    .mcq-option {
+      transition: all 0.2s ease;
+    }
+    .mcq-option:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Chế độ in chuẩn A4 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-page {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      #quiz-container {
+        opacity: 1 !important;
+        filter: none !important;
+        pointer-events: auto !important;
+      }
+      section, article {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- THANH ĐIỀU KHIỂN CỐ ĐỊNH TRÊN CÙNG -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo & Tên bài học -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 font-black text-lg shrink-0">
+          <i class="fa-solid fa-pen-ruler text-base"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-black text-slate-900 tracking-tight">CHỦ ĐỀ 01: BÀI TẬP LŨY THỪA &amp; LÔGARIT</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">Phần Bài Tập</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Luyện Tập Giải Toán Tương Tác &amp; Đấu Trường Rút Gọn Biểu Thức</p>
+        </div>
+      </div>
+
+      <!-- Các nút thao tác -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-sound" onclick="toggleSound()" title="Bật/Tắt âm thanh" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition border border-slate-200">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+
+        <button onclick="openQrModal()" class="px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold border border-teal-200 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-qrcode"></i> Mã QR Bài Tập
+        </button>
+
+        <button onclick="window.print()" title="In phiếu bài tập A4" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i> <span class="hidden sm:inline">In A4</span>
+        </button>
+
+        <button id="btn-check-worksheet" onclick="checkAllWorksheet()" disabled class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white text-xs font-bold shadow-md shadow-indigo-200 transition flex items-center gap-1.5 opacity-50 cursor-not-allowed">
+          <i class="fa-solid fa-clipboard-check"></i> Chấm Điểm
+        </button>
+
+        <button id="btn-submit-result" onclick="submitResult()" class="hidden px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white text-xs font-bold shadow-md shadow-rose-200 hover:shadow-rose-300 transition flex items-center gap-1.5 animate-pulse">
+          <i class="fa-solid fa-paper-plane"></i> Nộp Bài
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 mt-6 print-page">
+
+    <!-- 1. THÔNG TIN HỌC SINH & MÃ QR NHANH -->
+    <section class="bg-white rounded-2xl p-5 mb-6 shadow-sm border border-slate-200">
+      <div class="flex flex-col lg:flex-row items-stretch justify-between gap-5">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-extrabold">1</span>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Thông tin học sinh làm bài</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="student_name" class="block text-xs font-bold text-slate-600 mb-1">
+                Họ và tên học sinh: <span class="text-rose-500">*</span>
+              </label>
+              <div class="relative">
+                <i class="fa-regular fa-user absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="text" id="student_name" placeholder="Nhập họ và tên..." onkeydown="if(event.key==='Enter') startQuiz()" class="w-full pl-8 pr-3 py-2 text-sm font-semibold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 focus:bg-white transition">
+              </div>
+            </div>
+
+            <div>
+              <label for="student_class" class="block text-xs font-bold text-slate-600 mb-1">
+                Lớp: <span class="text-rose-500">*</span>
+              </label>
+              <div class="relative">
+                <i class="fa-solid fa-graduation-cap absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="text" id="student_class" placeholder="VD: 11A1" onkeydown="if(event.key==='Enter') startQuiz()" class="w-full pl-8 pr-3 py-2 text-sm font-semibold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 focus:bg-white transition">
+              </div>
+            </div>
+
+            <div>
+              <label for="student_stt" class="block text-xs font-bold text-slate-600 mb-1">
+                Số thứ tự (STT): <span class="text-rose-500">*</span>
+              </label>
+              <div class="relative">
+                <i class="fa-solid fa-list-ol absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="text" inputmode="numeric" id="student_stt" placeholder="VD: 15" onkeydown="if(event.key==='Enter') startQuiz()" class="w-full pl-8 pr-3 py-2 text-sm font-semibold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 focus:bg-white transition">
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3 no-print">
+            <button id="btn-start-quiz" type="button" onclick="startQuiz()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-emerald-200 transition flex items-center gap-2">
+              <i class="fa-solid fa-play"></i> Bắt đầu làm bài
+            </button>
+            <div id="student-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <span>Vui lòng điền đầy đủ Họ tên, Lớp và Số thứ tự trước khi làm bài!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khung Mã QR Nhanh -->
+        <div class="no-print lg:w-44 shrink-0 bg-indigo-50/70 border border-indigo-100 rounded-2xl p-3 flex flex-col items-center justify-center text-center">
+          <div id="quick-qr-code" onclick="openQrModal()" title="Bấm để phóng to mã QR" class="p-1.5 bg-white rounded-xl shadow-sm border border-indigo-100 cursor-pointer hover:scale-105 transition"></div>
+          <span class="text-[11px] font-bold text-indigo-800 mt-2">Quét QR làm bài</span>
+          <button onclick="openQrModal()" class="text-[10px] text-indigo-600 hover:underline font-semibold mt-0.5">Phóng to mã QR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HERO BANNER & ĐIỂM THÀNH TÍCH -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-900 via-violet-800 to-fuchsia-900 text-white p-6 sm:p-8 mb-6 shadow-xl">
+      <div class="absolute -right-10 -top-10 w-56 h-56 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-teal-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-extrabold tracking-wider uppercase mb-3">
+            <i class="fa-solid fa-fire text-amber-300"></i> CHỦ ĐỀ 01 • PHẦN BÀI TẬP LUYỆN TẬP &amp; VẬN DỤNG
+          </div>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight">
+            THỰC CHIẾN BÀI TẬP<br>LŨY THỪA &amp; LÔGARIT
+          </h2>
+          <p class="mt-2.5 text-indigo-100 text-xs sm:text-sm leading-relaxed">
+            Chinh phục trọn bộ bài tập trong tài liệu nguồn: <strong>Tìm điều kiện có nghĩa</strong>, <strong>Gom căn lồng nhau về một lũy thừa</strong>, <strong>Rút gọn biểu thức</strong> và <strong>Biểu diễn lôgarit theo tham số \(a, b\)</strong>.
+          </p>
+        </div>
+
+        <!-- Khung Điểm & Danh Hiệu -->
+        <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 min-w-[210px] flex items-center justify-between gap-4 shadow-inner">
+          <div>
+            <div id="rank-title" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">TÂN BINH GIẢI TOÁN</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="score-display" class="text-3xl sm:text-4xl font-black text-white">0</span>
+              <span class="text-sm font-bold text-indigo-200">/ 100</span>
+            </div>
+            <div id="score-sub" class="text-[11px] text-indigo-200 mt-0.5">Chưa chấm điểm</div>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center text-xl shadow-lg">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KHO 6 THẺ LẬT 3D: CHIẾN THUẬT GIẢI NHANH BÀI TẬP -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 mb-6 shadow-sm border border-slate-200 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-base">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Kho 6 Thẻ Lật 3D: Chiến Thuật Giải Nhanh Bài Tập</h3>
+            <p class="text-xs text-slate-500">Chạm từng thẻ để xem mẹo giải nhanh các dạng bài tập xuất hiện trong phiếu</p>
+          </div>
+        </div>
+        <button id="btn-toggle-cards" onclick="toggleFlashcards()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          <i class="fa-solid fa-eye-slash mr-1"></i> Thu gọn thẻ
+        </button>
+      </div>
+
+      <div id="flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Thẻ 1 -->
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-200 text-center">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 mb-1">Chiến thuật 1 • Điều kiện có nghĩa</span>
+              <div class="text-base font-black text-slate-800">Mẹo xét ĐKXĐ của lũy thừa &amp; lôgarit</div>
+              <span class="text-[11px] text-slate-400 mt-3"><i class="fa-solid fa-rotate mr-1"></i> Chạm để xem mẹo</span>
+            </div>
+            <div class="flip-card-back bg-indigo-900 text-white text-xs leading-relaxed">
+              <p class="mb-1">• \(u^{-k}\) (nguyên âm) \(\Rightarrow u \ne 0\).</p>
+              <p class="mb-1">• \(u^{\alpha}\) (không nguyên) \(\Rightarrow u > 0\).</p>
+              <p>• \(\log_a b\) có nghĩa \(\Leftrightarrow \begin{cases} 0 < a \ne 1 \\ b > 0 \end{cases}\).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thẻ 2 -->
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 text-center">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 mb-1">Chiến thuật 2 • Căn lồng nhau</span>
+              <div class="text-base font-black text-slate-800">Cách gom nhanh \(\sqrt[m]{a\sqrt[n]{a\sqrt[p]{a}}}\)</div>
+              <span class="text-[11px] text-slate-400 mt-3"><i class="fa-solid fa-rotate mr-1"></i> Chạm để xem mẹo</span>
+            </div>
+            <div class="flip-card-back bg-emerald-900 text-white text-xs leading-relaxed">
+              <p class="mb-1">• Tách từng nhân tử \(a\) theo số dấu căn bao phủ bên ngoài nó!</p>
+              <p class="mb-1">• \(\sqrt{a\sqrt{a\sqrt{a}}} = a^{\frac{1}{2}} \cdot a^{\frac{1}{4}} \cdot a^{\frac{1}{8}} = a^{\frac{7}{8}}\).</p>
+              <p>• Hoặc rút gọn từ căn trong cùng ra ngoài.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thẻ 3 -->
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 text-center">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 mb-1">Chiến thuật 3 • Rút gọn phân thức</span>
+              <div class="text-base font-black text-slate-800">Xử lý biểu thức có mũ âm \(a^{-\alpha}, b^{-\beta}\)</div>
+              <span class="text-[11px] text-slate-400 mt-3"><i class="fa-solid fa-rotate mr-1"></i> Chạm để xem mẹo</span>
+            </div>
+            <div class="flip-card-back bg-amber-900 text-white text-xs leading-relaxed">
+              <p class="mb-1">• Đặt nhân tử chung là lũy thừa có <strong>số mũ nhỏ nhất</strong> (mũ âm) ra ngoài.</p>
+              <p>• VD: \(a^{\frac{1}{3}}b^{-\frac{1}{3}} - a^{-\frac{1}{3}}b^{\frac{1}{3}} = (ab)^{-\frac{1}{3}}(a^{\frac{2}{3}} - b^{\frac{2}{3}})\).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thẻ 4 -->
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-gradient-to-br from-violet-50 to-purple-50 border border-violet-200 text-center">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-violet-600 mb-1">Chiến thuật 4 • Tích nối đuôi</span>
+              <div class="text-base font-black text-slate-800">Rút gọn tích \(\log_a b \cdot \log_b c \cdot \log_c d\)</div>
+              <span class="text-[11px] text-slate-400 mt-3"><i class="fa-solid fa-rotate mr-1"></i> Chạm để xem mẹo</span>
+            </div>
+            <div class="flip-card-back bg-violet-900 text-white text-xs leading-relaxed">
+              <p class="mb-1">• Đưa mọi cơ số &amp; biểu thức về số nguyên tố nhỏ nhất (\(2, 3, 5...\)).</p>
+              <p class="mb-1">• Đưa toàn bộ số mũ ra trước rồi triệt tiêu chéo:</p>
+              <p>\(\log_a b \cdot \log_b c = \log_a c\).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thẻ 5 -->
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-200 text-center">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 mb-1">Chiến thuật 5 • Lũy thừa chứa Log</span>
+              <div class="text-base font-black text-slate-800">Tính nhanh \(16^{1 + \log_4 5}\)</div>
+              <span class="text-[11px] text-slate-400 mt-3"><i class="fa-solid fa-rotate mr-1"></i> Chạm để xem mẹo</span>
+            </div>
+            <div class="flip-card-back bg-rose-900 text-white text-xs leading-relaxed">
+              <p class="mb-1">• Tách tổng trên mũ thành tích: \(a^{m+n} = a^m \cdot a^n\).</p>
+              <p class="mb-1">• Đưa về cùng cơ số với lôgarit rồi dùng \(a^{\log_a b} = b\):</p>
+              <p>\(16^{\log_4 5} = (4^2)^{\log_4 5} = 4^{\log_4 5^2} = 25\).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thẻ 6 -->
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-gradient-to-br from-cyan-50 to-sky-50 border border-cyan-200 text-center">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-600 mb-1">Chiến thuật 6 • Biểu diễn theo a, b</span>
+              <div class="text-base font-black text-slate-800">Mẹo đổi cơ số &amp; nghịch đảo \(\log_{ab} x\)</div>
+              <span class="text-[11px] text-slate-400 mt-3"><i class="fa-solid fa-rotate mr-1"></i> Chạm để xem mẹo</span>
+            </div>
+            <div class="flip-card-back bg-cyan-900 text-white text-xs leading-relaxed">
+              <p class="mb-1">• Chèn cơ số xuất hiện nhiều nhất ở giả thiết: \(\log_u v = \frac{\log_c v}{\log_c u}\).</p>
+              <p class="mb-1">• Ghi nhớ \(\log 5 = \log\frac{10}{2} = 1 - \log 2\).</p>
+              <p>• Khi chung số \(x\): \(\log_{ab} x = \frac{1}{\log_x a + \log_x b}\).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PHÒNG THÍ NGHIỆM GIẢI TOÁN TỪNG BƯỚC & ĐẤU TRƯỜNG BÀI TẬP -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 mb-8 shadow-sm border border-slate-200 no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center text-base">
+            <i class="fa-solid fa-microscope"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Phòng Luyện Tập Tương Tác &amp; Phân Tích Bài Giải</h3>
+            <p class="text-xs text-slate-500">Khám phá từng bước giải các bài tập tiêu biểu trong tài liệu nguồn PDF</p>
+          </div>
+        </div>
+
+        <!-- Tabs chuyển chế độ -->
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="switchLabTab('blitz')" id="tab-blitz" class="lab-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition">
+            <i class="fa-solid fa-bolt mr-1"></i> Đấu trường 12 Bài tập
+          </button>
+          <button onclick="switchLabTab('nested')" id="tab-nested" class="lab-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            <i class="fa-solid fa-diagram-next mr-1"></i> Giải từng bước Bài 4
+          </button>
+          <button onclick="switchLabTab('domain')" id="tab-domain" class="lab-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            <i class="fa-solid fa-sliders mr-1"></i> Máy thử ĐKXĐ (Bài 1 &amp; 4)
+          </button>
+          <button onclick="switchLabTab('param')" id="tab-param" class="lab-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            <i class="fa-solid fa-code-branch mr-1"></i> Biểu diễn theo \(a, b\)
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: ĐẤU TRƯỜNG 12 BÀI TẬP GIẢI NHANH -->
+      <div id="panel-blitz" class="lab-panel">
+        <div class="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-2xl p-5 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
+                <i class="fa-solid fa-fire mr-1"></i> Chuỗi đúng: <span id="blitz-streak">0</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">
+                <i class="fa-solid fa-crown mr-1"></i> Kỷ lục: <span id="blitz-best">0</span>
+              </span>
+            </div>
+            <div class="text-xs text-indigo-200 font-semibold">
+              Thử thách <span id="blitz-index">1</span> / 12 • Trích từ phần Bài tập PDF
+            </div>
+          </div>
+
+          <div id="blitz-prompt" class="bg-white/10 border border-white/15 rounded-2xl p-4 text-center text-base sm:text-lg font-bold mb-4 min-h-[72px] flex items-center justify-center">
+            <!-- JS render -->
+          </div>
+
+          <div id="blitz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+            <!-- JS render -->
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-3 min-h-[36px]">
+            <div id="blitz-feedback" class="text-xs sm:text-sm font-bold flex-1"></div>
+            <button onclick="nextBlitzQuestion()" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold transition shrink-0">
+              Bài tiếp theo <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PHÂN TÍCH TỪNG BƯỚC BÀI 4 (CĂN LỒNG NHAU & LŨY THỪA) -->
+      <div id="panel-nested" class="lab-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-4 space-y-2">
+            <div class="text-xs font-extrabold uppercase text-slate-500 mb-2">Chọn biểu thức (Bài 4 - Trang 1):</div>
+            <button onclick="selectNestedProblem(0)" id="nested-btn-0" class="nested-sel-btn w-full text-left p-3 rounded-xl border-2 border-indigo-500 bg-indigo-50 text-xs font-bold text-indigo-900 transition">
+              1) \(A = 3 \cdot \sqrt{3} \cdot \sqrt[4]{3} \cdot \sqrt[8]{3}\)
+            </button>
+            <button onclick="selectNestedProblem(1)" id="nested-btn-1" class="nested-sel-btn w-full text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+              2) \(B = \sqrt{a\sqrt{a\sqrt{a}}}\)
+            </button>
+            <button onclick="selectNestedProblem(2)" id="nested-btn-2" class="nested-sel-btn w-full text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+              3) \(C = \dfrac{\sqrt{a}\cdot\sqrt[3]{a}\cdot\sqrt[4]{a}}{(\sqrt[5]{a})^3 \cdot a^{\frac{2}{5}}}\)
+            </button>
+            <button onclick="selectNestedProblem(3)" id="nested-btn-3" class="nested-sel-btn w-full text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+              4) \(D = x \cdot \sqrt[5]{x\sqrt[3]{x\sqrt{x}}}\)
+            </button>
+            <button onclick="selectNestedProblem(4)" id="nested-btn-4" class="nested-sel-btn w-full text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+              5) \(E = \sqrt[5]{\sqrt{x}\cdot\sqrt[3]{x}\cdot\sqrt[6]{x^5}} : x^{\frac{11}{6}}\)
+            </button>
+          </div>
+
+          <div class="lg:col-span-8 bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-[11px] font-extrabold">Trình mô phỏng từng bước</span>
+                <span id="nested-step-badge" class="text-xs font-bold text-slate-500">Bước 1 / 3</span>
+              </div>
+              <div id="nested-steps-container" class="space-y-3">
+                <!-- JS render từng bước -->
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+              <button onclick="resetNestedSteps()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
+                <i class="fa-solid fa-rotate-left mr-1"></i> Làm lại
+              </button>
+              <button id="btn-next-nested" onclick="revealNextNestedStep()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+                Xem bước tiếp theo <i class="fa-solid fa-chevron-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: MÁY THỬ ĐIỀU KIỆN XÁC ĐỊNH (BÀI 1 LŨY THỪA & BÀI 4 LÔGARIT) -->
+      <div id="panel-domain" class="lab-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-4">
+            <div>
+              <label for="select-domain-expr" class="block text-xs font-bold text-slate-700 mb-1.5">Chọn biểu thức cần kiểm tra ĐKXĐ:</label>
+              <select id="select-domain-expr" onchange="updateDomainLab()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800">
+                <option value="p1b">1) (x - 3)^(π/2)  [Bài 1b - Lũy thừa]</option>
+                <option value="p1c">2) (2x² - 7x + 5)^(3/2) + ⁶√(5 - x)  [Bài 1c]</option>
+                <option value="l4b">3) log_(x+1)(5)  [Bài 4b - Lôgarit]</option>
+                <option value="l4c" selected>4) log_(x-2)(-3x² + 5x + 8)  [Bài 4c - Lôgarit]</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Kéo chọn giá trị thử \(x\):</span>
+                <span id="val-domain-x" class="text-indigo-700 font-black text-sm">2.5</span>
+              </div>
+              <input id="slider-domain-x" type="range" min="-2" max="6" step="0.25" value="2.5" oninput="updateDomainLab()" class="w-full accent-indigo-600">
+              <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+                <span>-2</span>
+                <span>0</span>
+                <span>2</span>
+                <span>4</span>
+                <span>6</span>
+              </div>
+            </div>
+
+            <div id="domain-rule-box" class="p-3 rounded-xl bg-white border border-slate-200 text-xs leading-relaxed">
+              <!-- JS render điều kiện -->
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-gradient-to-br from-slate-50 to-indigo-50/50 rounded-2xl p-5 border border-indigo-100">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-2">Kết quả kiểm thử tại \(x\) hiện tại</div>
+            <div id="domain-status-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-black mb-3">
+              <!-- JS render -->
+            </div>
+            <div id="domain-detail-calc" class="text-xs sm:text-sm text-slate-700 space-y-1.5 bg-white p-4 rounded-xl border border-slate-200">
+              <!-- JS render -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: TRÌNH BIỂU DIỄN LÔGARIT THEO THAM SỐ a, b (BÀI 6, 10, 11, 12) -->
+      <div id="panel-param" class="lab-panel hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200">
+            <div class="text-xs font-extrabold text-indigo-700 mb-1">Bài 6 • Đặt \(\log_3 x = a,\ \log_3 y = b\)</div>
+            <div class="text-sm font-bold text-slate-900 mb-2">Tính \(P = \log_{27}\left(\dfrac{\sqrt{x}}{y}\right)^3\):</div>
+            <div class="text-xs text-slate-700 space-y-1 bg-white p-3 rounded-xl border border-indigo-100">
+              <div>• Bước 1: Đưa mũ \(3\) ở cơ số \(27 = 3^3\) và mũ \(3\) ở biểu thức ra ngoài: \(\dfrac{3}{3}\log_3\left(\dfrac{\sqrt{x}}{y}\right)\).</div>
+              <div>• Bước 2: Tách thương và căn bậc hai: \(\dfrac{1}{2}\log_3 x - \log_3 y = \mathbf{\dfrac{1}{2}a - b}\).</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+            <div class="text-xs font-extrabold text-emerald-700 mb-1">Bài 10 • Đặt \(\log_2 3 = a,\ \log_2 5 = b\)</div>
+            <div class="text-sm font-bold text-slate-900 mb-2">Biểu thị \(\log_2\dfrac{\sqrt{15}}{6}\) theo \(a, b\):</div>
+            <div class="text-xs text-slate-700 space-y-1 bg-white p-3 rounded-xl border border-emerald-100">
+              <div>• Bước 1: Tách thương: \(\dfrac{1}{2}\log_2(3\cdot 5) - \log_2(2\cdot 3)\).</div>
+              <div>• Bước 2: Thay \(a, b\): \(\dfrac{a+b}{2} - (1 + a) = \mathbf{\dfrac{b - a}{2} - 1}\).</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <div class="text-xs font-extrabold text-amber-700 mb-1">Bài 11 • Đặt \(a = \log_3 15,\ b = \log_3 10\)</div>
+            <div class="text-sm font-bold text-slate-900 mb-2">Biểu thị \(\log_{\sqrt{3}} 50\) theo \(a, b\):</div>
+            <div class="text-xs text-slate-700 space-y-1 bg-white p-3 rounded-xl border border-amber-100">
+              <div>• Bước 1: \(a = 1 + \log_3 5 \Rightarrow \log_3 5 = a - 1\); \(\ b = \log_3 2 + \log_3 5\).</div>
+              <div>• Bước 2: \(\log_{\sqrt{3}} 50 = 2\log_3(10\cdot 5) = 2(b + \log_3 5) = \mathbf{2a + 2b - 2}\).</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-200">
+            <div class="text-xs font-extrabold text-rose-700 mb-1">Bài 12c • Đặt \(\log 2 = a,\ \log 3 = b\)</div>
+            <div class="text-sm font-bold text-slate-900 mb-2">Biểu thị \(\log_5 432\) theo \(a, b\):</div>
+            <div class="text-xs text-slate-700 space-y-1 bg-white p-3 rounded-xl border border-rose-100">
+              <div>• Bước 1: Đổi sang cơ số \(10\) và phân tích \(432 = 2^4 \cdot 3^3\): \(\dfrac{\log(2^4\cdot 3^3)}{\log 5}\).</div>
+              <div>• Bước 2: Dùng \(\log 5 = \log\frac{10}{2} = 1 - a \Rightarrow \mathbf{\dfrac{4a + 3b}{1 - a}}\).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         KHU VỰC PHIẾU BÀI TẬP 5 DẠNG (BỊ KHÓA CHO ĐẾN KHI NHẬP ĐỦ THÔNG TIN)
+         ================================================================ -->
+    <div class="relative">
+      <!-- Lớp phủ thông báo khóa bài -->
+      <div id="quiz-lock-overlay" class="no-print absolute inset-0 z-30 flex items-start justify-center pt-16 bg-slate-900/10 backdrop-blur-[1px] rounded-3xl">
+        <div class="bg-white/95 border-2 border-indigo-200 shadow-xl rounded-2xl p-5 max-w-md mx-4 text-center sticky top-28">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl mx-auto mb-3">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h4 class="text-base font-black text-slate-900">Phiếu bài tập đang được khóa</h4>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Em vui lòng kéo lên trên điền đầy đủ <strong>Họ và tên, Lớp, Số thứ tự</strong> rồi bấm nút <strong>“Bắt đầu làm bài”</strong> để mở khóa 5 dạng bài tập nhé!
+          </p>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+            <i class="fa-solid fa-arrow-up mr-1"></i> Điền thông tin ngay
+          </button>
+        </div>
+      </div>
+
+      <!-- Toàn bộ 5 Dạng bài tập -->
+      <div id="quiz-container" class="space-y-6 opacity-50 blur-[2px] pointer-events-none transition-all duration-300">
+
+        <!-- ==========================================================
+             DẠNG 1: ĐIỀN KHUYẾT KẾT QUẢ RÚT GỌN & TÍNH GIÁ TRỊ (20 ĐIỂM)
+             ========================================================== -->
+        <article class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-black text-sm shrink-0">D1</div>
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900">Dạng 1: Điền kết quả Rút gọn Lũy thừa &amp; Lôgarit</h3>
+                <p class="text-xs text-slate-500">4 bài tập tính toán trích từ Bài 4, Bài 5 (Lũy thừa) và Bài 1c (Lôgarit) — nhập phân số VD: 15/8 hoặc số thập phân</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-extrabold">20 Điểm</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Câu 1 (Bài 4a Lũy thừa) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Câu 1</span>
+                <span class="text-xs font-bold text-slate-500">(Bài 4a • 5 điểm)</span>
+              </div>
+              <p class="text-sm text-slate-800 leading-relaxed">
+                Viết biểu thức \(A = 3 \cdot \sqrt{3} \cdot \sqrt[4]{3} \cdot \sqrt[8]{3}\) dưới dạng một lũy thừa \(3^k\). Giá trị của số mũ \(k\) là:
+                <input id="d1-q1" type="text" placeholder="VD: 15/8" class="inline-block w-24 px-2 py-1 mx-1 text-center font-bold text-indigo-700 bg-white border-b-2 border-indigo-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">.
+              </p>
+              <div id="fb-d1-q1" class="text-xs font-bold mt-2"></div>
+            </div>
+
+            <!-- Câu 2 (Bài 4b Lũy thừa) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Câu 2</span>
+                <span class="text-xs font-bold text-slate-500">(Bài 4b • 5 điểm)</span>
+              </div>
+              <p class="text-sm text-slate-800 leading-relaxed">
+                Với \(a > 0\), viết biểu thức \(B = \sqrt{a\sqrt{a\sqrt{a}}}\) dưới dạng \(a^k\). Giá trị của số mũ \(k\) là:
+                <input id="d1-q2" type="text" placeholder="VD: 7/8" class="inline-block w-24 px-2 py-1 mx-1 text-center font-bold text-indigo-700 bg-white border-b-2 border-indigo-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">.
+              </p>
+              <div id="fb-d1-q2" class="text-xs font-bold mt-2"></div>
+            </div>
+
+            <!-- Câu 3 (Bài 5b Lũy thừa) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Câu 3</span>
+                <span class="text-xs font-bold text-slate-500">(Bài 5b • 5 điểm)</span>
+              </div>
+              <p class="text-sm text-slate-800 leading-relaxed">
+                Với \(a > 0\), rút gọn biểu thức \(B = a^{\frac{2}{3}} \cdot a^{\frac{1}{4}} : a^{\frac{1}{6}} = a^k\). Giá trị của số mũ \(k\) là:
+                <input id="d1-q3" type="text" placeholder="VD: 3/4" class="inline-block w-24 px-2 py-1 mx-1 text-center font-bold text-indigo-700 bg-white border-b-2 border-indigo-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">.
+              </p>
+              <div id="fb-d1-q3" class="text-xs font-bold mt-2"></div>
+            </div>
+
+            <!-- Câu 4 (Bài 1c Lôgarit) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Câu 4</span>
+                <span class="text-xs font-bold text-slate-500">(Bài 1c Log • 5 điểm)</span>
+              </div>
+              <p class="text-sm text-slate-800 leading-relaxed">
+                Giá trị của biểu thức \(\log_3\sqrt{5} - \dfrac{1}{2}\log_3 15\) bằng:
+                <input id="d1-q4" type="text" placeholder="VD: -1/2" class="inline-block w-24 px-2 py-1 mx-1 text-center font-bold text-indigo-700 bg-white border-b-2 border-indigo-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">.
+              </p>
+              <div id="fb-d1-q4" class="text-xs font-bold mt-2"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================================
+             DẠNG 2: GHÉP ĐÔI KẾT QUẢ BÀI TẬP (20 ĐIỂM)
+             ========================================================== -->
+        <article class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-black text-sm shrink-0">D2</div>
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900">Dạng 2: Ghép Đôi Biểu Thức &amp; Kết Quả Rút Gọn</h3>
+                <p class="text-xs text-slate-500">Nối chính xác đề bài ở Cột A với kết quả rút gọn tương ứng ở Cột B (8 cặp bài tập PDF)</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-extrabold">20 Điểm</span>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Bài ghép 1: Rút gọn Lũy thừa (Bài 3b, 4c, 4d, 5d) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="px-2 py-0.5 rounded-md bg-amber-500 text-white text-[11px] font-extrabold">Câu 1</span>
+                <p class="text-sm font-bold text-slate-800">Với \(a, b, x > 0\) (\(a \ne b\)), nối mỗi biểu thức ở Cột A (Bài 3, 4, 5) với dạng rút gọn ở Cột B:</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 gap-2">
+                    <span class="text-sm font-semibold"><strong>1)</strong> \(\sqrt[5]{\dfrac{1}{27}}\)</span>
+                    <select id="d2-1-1" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-amber-50 text-amber-900 shrink-0">
+                      <option value="">-- Chọn --</option>
+                      <option value="a">Nối a</option>
+                      <option value="b">Nối b</option>
+                      <option value="c">Nối c</option>
+                      <option value="d">Nối d</option>
+                    </select>
+                  </div>
+                  <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 gap-2">
+                    <span class="text-sm font-semibold"><strong>2)</strong> \(C = \dfrac{\sqrt{a}\cdot\sqrt[3]{a}\cdot\sqrt[4]{a}}{(\sqrt[5]{a})^3 \cdot a^{\frac{2}{5}}}\)</span>
+                    <select id="d2-1-2" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-amber-50 text-amber-900 shrink-0">
+                      <option value="">-- Chọn --</option>
+                      <option value="a">Nối a</option>
+                      <option value="b">Nối b</option>
+                      <option value="c">Nối c</option>
+                      <option value="d">Nối d</option>
+                    </select>
+                  </div>
+                  <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 gap-2">
+                    <span class="text-sm font-semibold"><strong>3)</strong> \(D = x \cdot \sqrt[5]{x\sqrt[3]{x\sqrt{x}}}\)</span>
+                    <select id="d2-1-3" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-amber-50 text-amber-900 shrink-0">
+                      <option value="">-- Chọn --</option>
+                      <option value="a">Nối a</option>
+                      <option value="b">Nối b</option>
+                      <option value="c">Nối c</option>
+                      <option value="d">Nối d</option>
+                    </select>
+                  </div>
+                  <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 gap-2">
+                    <span class="text-sm font-semibold"><strong>4)</strong> \(\dfrac{a^{\frac{1}{3}}b^{-\frac{1}{3}} - a^{-\frac{1}{3}}b^{\frac{1}{3}}}{\sqrt[3]{a^2} - \sqrt[3]{b^2}}\)</span>
+                    <select id="d2-1-4" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-amber-50 text-amber-900 shrink-0">
+                      <option value="">-- Chọn --</option>
+                      <option value="a">Nối a</option>
+                      <option value="b">Nối b</option>
+                      <option value="c">Nối c</option>
+                      <option value="d">Nối d</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-2.5 text-sm">
+                  <div class="text-xs font-extrabold uppercase text-amber-700 mb-1">Cột B (Kết quả rút gọn)</div>
+                  <div class="p-2 rounded-lg bg-amber-50/60"><strong>a)</strong> \(x^{\frac{13}{10}}\)</div>
+                  <div class="p-2 rounded-lg bg-amber-50/60"><strong>b)</strong> \(3^{-\frac{3}{5}}\)</div>
+                  <div class="p-2 rounded-lg bg-amber-50/60"><strong>c)</strong> \(\dfrac{1}{\sqrt[3]{ab}}\)</div>
+                  <div class="p-2 rounded-lg bg-amber-50/60"><strong>d)</strong> \(a^{\frac{1}{12}}\)</div>
+                </div>
+              </div>
+              <div id="fb-d2-1" class="text-xs font-bold mt-3"></div>
+            </div>
+
+            <!-- Bài ghép 2: Biểu diễn Lôgarit theo a, b (Bài 6, 10, 11, 12a) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="px-2 py-0.5 rounded-md bg-amber-500 text-white text-[11px] font-extrabold">Câu 2</span>
+                <p class="text-sm font-bold text-slate-800">Nối mỗi bài toán biểu diễn Lôgarit theo \(a, b\) ở Cột A (Bài 6, 10, 11, 12a) với đáp số đúng ở Cột B:</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 gap-2">
+                    <span class="text-xs sm:text-sm font-semibold"><strong>1)</strong> \(\log_3 x = a, \log_3 y = b \Rightarrow \log_{27}\!\left(\dfrac{\sqrt{x}}{y}\right)^3\)</span>
+                    <select id="d2-2-1" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-amber-50 text-amber-900 shrink-0">
+                      <option value="">-- Chọn --</option>
+                      <option value="a">Nối a</option>
+                      <option value="b">Nối b</option>
+                      <option value="c">Nối c</option>
+                      <option value="d">Nối d</option>
+                    </select>
+                  </div>
+                  <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 gap-2">
+                    <span class="text-xs sm:text-sm font-semibold"><strong>2)</strong> \(\log_2 3 = a, \log_2 5 = b \Rightarrow \log_2\dfrac{\sqrt{15}}{6}\)</span>
+                    <select id="d2-2-2" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-amber-50 text-amber-900 shrink-0">
+                      <option value="">-- Chọn --</option>
+                      <option value="a">Nối a</option>
+                      <option value="b">Nối b</option>
+                      <option value="c">Nối c</option>
+                      <option value="d">Nối d</option>
+                    </select>
+                  </div>
+                  <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 gap-2">
+                    <span class="text-xs sm:text-sm font-semibold"><strong>3)</strong> \(a = \log_3 15, b = \log_3 10 \Rightarrow \log_{\sqrt{3}} 50\)</span>
+                    <select id="d2-2-3" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-amber-50 text-amber-900 shrink-0">
+                      <option value="">-- Chọn --</option>
+                      <option value="a">Nối a</option>
+                      <option value="b">Nối b</option>
+                      <option value="c">Nối c</option>
+                      <option value="d">Nối d</option>
+                    </select>
+                  </div>
+                  <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 gap-2">
+                    <span class="text-xs sm:text-sm font-semibold"><strong>4)</strong> \(\log 2 = a, \log 3 = b \Rightarrow \log_4 9\)</span>
+                    <select id="d2-2-4" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-amber-50 text-amber-900 shrink-0">
+                      <option value="">-- Chọn --</option>
+                      <option value="a">Nối a</option>
+                      <option value="b">Nối b</option>
+                      <option value="c">Nối c</option>
+                      <option value="d">Nối d</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-2.5 text-sm">
+                  <div class="text-xs font-extrabold uppercase text-amber-700 mb-1">Cột B (Biểu diễn theo \(a, b\))</div>
+                  <div class="p-2 rounded-lg bg-amber-50/60"><strong>a)</strong> \(\dfrac{b - a}{2} - 1\)</div>
+                  <div class="p-2 rounded-lg bg-amber-50/60"><strong>b)</strong> \(\dfrac{b}{a}\)</div>
+                  <div class="p-2 rounded-lg bg-amber-50/60"><strong>c)</strong> \(\dfrac{1}{2}a - b\)</div>
+                  <div class="p-2 rounded-lg bg-amber-50/60"><strong>d)</strong> \(2a + 2b - 2\)</div>
+                </div>
+              </div>
+              <div id="fb-d2-2" class="text-xs font-bold mt-3"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================================
+             DẠNG 3: TRẮC NGHIỆM ĐÚNG / SAI (20 ĐIỂM)
+             ========================================================== -->
+        <article class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-sm shrink-0">D3</div>
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900">Dạng 3: Trắc nghiệm Đúng / Sai (ĐKXĐ &amp; Rút gọn)</h3>
+                <p class="text-xs text-slate-500">Tổng hợp từ Bài 1, 4e, 5c (Lũy thừa) và Bài 2b, 2c, 4b, 4c (Lôgarit)</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">20 Điểm</span>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Câu 1: Điều kiện có nghĩa -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-extrabold">Câu 1</span>
+                <p class="text-sm font-bold text-slate-900">Xét điều kiện của biến \(x\) để các biểu thức sau có nghĩa (Bài 1 Lũy thừa &amp; Bài 4 Lôgarit):</p>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2" id="row-tf-1a">
+                  <div class="text-sm text-slate-800"><strong>a)</strong> Biểu thức \((x^2 - 3x + 1)^{-3}\) có nghĩa khi và chỉ khi \(x^2 - 3x + 1 \ne 0\).</div>
+                  <div class="flex items-center gap-4 shrink-0 text-xs font-bold">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf1a" value="T" class="accent-emerald-600 w-4 h-4"> Đúng</label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf1a" value="F" class="accent-rose-600 w-4 h-4"> Sai</label>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2" id="row-tf-1b">
+                  <div class="text-sm text-slate-800"><strong>b)</strong> Biểu thức \((x - 3)^{\frac{\pi}{2}}\) có nghĩa với mọi \(x \ge 3\).</div>
+                  <div class="flex items-center gap-4 shrink-0 text-xs font-bold">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf1b" value="T" class="accent-emerald-600 w-4 h-4"> Đúng</label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf1b" value="F" class="accent-rose-600 w-4 h-4"> Sai</label>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2" id="row-tf-1c">
+                  <div class="text-sm text-slate-800"><strong>c)</strong> Biểu thức \(\log_{x+1} 5\) có nghĩa khi và chỉ khi \(x > -1\) và \(x \ne 0\).</div>
+                  <div class="flex items-center gap-4 shrink-0 text-xs font-bold">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf1c" value="T" class="accent-emerald-600 w-4 h-4"> Đúng</label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf1c" value="F" class="accent-rose-600 w-4 h-4"> Sai</label>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2" id="row-tf-1d">
+                  <div class="text-sm text-slate-800"><strong>d)</strong> Biểu thức \(\log_{x-2}(-3x^2 + 5x + 8)\) có nghĩa khi và chỉ khi \(2 < x < \dfrac{8}{3}\).</div>
+                  <div class="flex items-center gap-4 shrink-0 text-xs font-bold">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf1d" value="T" class="accent-emerald-600 w-4 h-4"> Đúng</label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf1d" value="F" class="accent-rose-600 w-4 h-4"> Sai</label>
+                  </div>
+                </div>
+              </div>
+              <div id="fb-d3-1" class="text-xs font-bold mt-2.5"></div>
+            </div>
+
+            <!-- Câu 2: Rút gọn & Tính giá trị -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-extrabold">Câu 2</span>
+                <p class="text-sm font-bold text-slate-900">Xét kết quả rút gọn và tính giá trị các biểu thức sau (\(a, b, x > 0\)):</p>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2" id="row-tf-2a">
+                  <div class="text-sm text-slate-800"><strong>a)</strong> Biểu thức \(E = \sqrt[5]{\sqrt{x}\cdot\sqrt[3]{x}\cdot\sqrt[6]{x^5}} : x^{\frac{11}{6}}\) viết gọn dưới dạng một lũy thừa là \(x^{-\frac{3}{2}}\).</div>
+                  <div class="flex items-center gap-4 shrink-0 text-xs font-bold">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf2a" value="T" class="accent-emerald-600 w-4 h-4"> Đúng</label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf2a" value="F" class="accent-rose-600 w-4 h-4"> Sai</label>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2" id="row-tf-2b">
+                  <div class="text-sm text-slate-800"><strong>b)</strong> Biểu thức \(C = \left(\dfrac{3}{2}a^{-\frac{3}{2}}b^{-\frac{1}{2}}\right)\left(-\dfrac{1}{3}a^{\frac{1}{2}}b^{\frac{3}{2}}\right)\) rút gọn bằng \(-\dfrac{b}{2a}\).</div>
+                  <div class="flex items-center gap-4 shrink-0 text-xs font-bold">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf2b" value="T" class="accent-emerald-600 w-4 h-4"> Đúng</label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf2b" value="F" class="accent-rose-600 w-4 h-4"> Sai</label>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2" id="row-tf-2c">
+                  <div class="text-sm text-slate-800"><strong>c)</strong> Giá trị của biểu thức \(\log_{25}\dfrac{1}{\sqrt{5}}\) bằng \(-\dfrac{1}{2}\).</div>
+                  <div class="flex items-center gap-4 shrink-0 text-xs font-bold">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf2c" value="T" class="accent-emerald-600 w-4 h-4"> Đúng</label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf2c" value="F" class="accent-rose-600 w-4 h-4"> Sai</label>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2" id="row-tf-2d">
+                  <div class="text-sm text-slate-800"><strong>d)</strong> Giá trị của biểu thức \(\log_2 3 \cdot \log_9\sqrt{5} \cdot \log_5 4\) bằng \(\dfrac{1}{2}\).</div>
+                  <div class="flex items-center gap-4 shrink-0 text-xs font-bold">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf2d" value="T" class="accent-emerald-600 w-4 h-4"> Đúng</label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tf2d" value="F" class="accent-rose-600 w-4 h-4"> Sai</label>
+                  </div>
+                </div>
+              </div>
+              <div id="fb-d3-2" class="text-xs font-bold mt-2.5"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================================
+             DẠNG 4: TRẮC NGHIỆM 4 LỰA CHỌN VẬN DỤNG (20 ĐIỂM)
+             ========================================================== -->
+        <article class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center font-black text-sm shrink-0">D4</div>
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900">Dạng 4: Trắc nghiệm Vận dụng Lôgarit</h3>
+                <p class="text-xs text-slate-500">Trích từ Bài 3a, Bài 7, Bài 12b và Bài 12c trong tài liệu PDF (5 điểm/câu)</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200 text-xs font-extrabold">20 Điểm</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- MCQ 1 (Bài 3a Log) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-violet-600 text-white text-[11px] font-extrabold">Câu 1</span>
+                <span class="text-xs font-bold text-slate-400">Bài 3a (Lôgarit)</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 mb-3">Tính giá trị biểu thức \(A = \log_{\frac{1}{4}}\!\left(\log_3 4 \cdot \log_2 3\right)\).</p>
+              <div class="grid grid-cols-2 gap-2 text-sm">
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq1" value="A" class="accent-violet-600"> <span><strong>A.</strong> \(\dfrac{1}{2}\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq1" value="B" class="accent-violet-600"> <span><strong>B.</strong> \(-\dfrac{1}{2}\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq1" value="C" class="accent-violet-600"> <span><strong>C.</strong> \(2\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq1" value="D" class="accent-violet-600"> <span><strong>D.</strong> \(-2\)</span></label>
+              </div>
+              <div id="fb-mcq1" class="text-xs font-bold mt-2"></div>
+            </div>
+
+            <!-- MCQ 2 (Bài 7 Log) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-violet-600 text-white text-[11px] font-extrabold">Câu 2</span>
+                <span class="text-xs font-bold text-slate-400">Bài 7 (Lôgarit)</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 mb-3">Cho \(\log_a x = 3,\ \log_b x = 4\) với \(a, b > 1\). Khi đó \(\log_{ab} x\) bằng bao nhiêu?</p>
+              <div class="grid grid-cols-2 gap-2 text-sm">
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq2" value="A" class="accent-violet-600"> <span><strong>A.</strong> \(7\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq2" value="B" class="accent-violet-600"> <span><strong>B.</strong> \(\dfrac{7}{12}\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq2" value="C" class="accent-violet-600"> <span><strong>C.</strong> \(\dfrac{12}{7}\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq2" value="D" class="accent-violet-600"> <span><strong>D.</strong> \(12\)</span></label>
+              </div>
+              <div id="fb-mcq2" class="text-xs font-bold mt-2"></div>
+            </div>
+
+            <!-- MCQ 3 (Bài 12b Log) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-violet-600 text-white text-[11px] font-extrabold">Câu 3</span>
+                <span class="text-xs font-bold text-slate-400">Bài 12b (Lôgarit)</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 mb-3">Đặt \(\log 2 = a,\ \log 3 = b\). Biểu thị \(\log_6 12\) theo \(a\) và \(b\):</p>
+              <div class="grid grid-cols-2 gap-2 text-sm">
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq3" value="A" class="accent-violet-600"> <span><strong>A.</strong> \(\dfrac{2a + b}{a + b}\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq3" value="B" class="accent-violet-600"> <span><strong>B.</strong> \(\dfrac{a + 2b}{a + b}\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq3" value="C" class="accent-violet-600"> <span><strong>C.</strong> \(\dfrac{2a + b}{ab}\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq3" value="D" class="accent-violet-600"> <span><strong>D.</strong> \(\dfrac{a + b}{2a + b}\)</span></label>
+              </div>
+              <div id="fb-mcq3" class="text-xs font-bold mt-2"></div>
+            </div>
+
+            <!-- MCQ 4 (Bài 12c Log) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-violet-600 text-white text-[11px] font-extrabold">Câu 4</span>
+                <span class="text-xs font-bold text-slate-400">Bài 12c (Lôgarit)</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 mb-3">Đặt \(\log 2 = a,\ \log 3 = b\). Biểu thị \(\log_5 432\) theo \(a\) và \(b\):</p>
+              <div class="grid grid-cols-2 gap-2 text-sm">
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq4" value="A" class="accent-violet-600"> <span><strong>A.</strong> \(\dfrac{3a + 4b}{1 - a}\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq4" value="B" class="accent-violet-600"> <span><strong>B.</strong> \(\dfrac{4a + 3b}{1 + a}\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq4" value="C" class="accent-violet-600"> <span><strong>C.</strong> \(\dfrac{4a + 3b}{1 - a}\)</span></label>
+                <label class="mcq-option flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="mcq4" value="D" class="accent-violet-600"> <span><strong>D.</strong> \(\dfrac{4a + 3b}{a - 1}\)</span></label>
+              </div>
+              <div id="fb-mcq4" class="text-xs font-bold mt-2"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================================
+             DẠNG 5: TỰ LUẬN VẬN DỤNG (20 ĐIỂM)
+             ========================================================== -->
+        <article class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-black text-sm shrink-0">D5</div>
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900">Dạng 5: Tự luận Tổng hợp (Bài 3b &amp; Bài 13 PDF)</h3>
+                <p class="text-xs text-slate-500">Điền đáp số chính xác (chấp nhận cả phân số và số thập phân) và ghi tóm tắt bước biến đổi</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-extrabold">20 Điểm</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Bài 1 (Bài 3b Log) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-extrabold">Bài 1</span>
+                <span class="text-xs font-bold text-slate-500">(Bài 3b Log • 10 điểm)</span>
+              </div>
+              <p class="text-sm text-slate-800 leading-relaxed mb-3">
+                Tính giá trị của biểu thức:<br>
+                \[B = 16^{1 + \log_4 5} + 4^{\frac{1}{2}\log_2 3 + \log_5 5}\]
+              </p>
+
+              <div class="grid grid-cols-2 gap-3 mb-3">
+                <div>
+                  <label for="d5-q1a" class="block text-xs font-bold text-slate-600 mb-1">Giá trị \(16^{1 + \log_4 5}\):</label>
+                  <input id="d5-q1a" type="text" placeholder="Nhập số..." class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-400">
+                </div>
+                <div>
+                  <label for="d5-q1b" class="block text-xs font-bold text-slate-600 mb-1">Tổng giá trị \(B\):</label>
+                  <input id="d5-q1b" type="text" placeholder="Nhập B..." class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-400">
+                </div>
+              </div>
+
+              <textarea rows="2" placeholder="Ghi tóm tắt cách tách số mũ và tính từng hạng tử..." class="w-full p-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-300"></textarea>
+              <div id="fb-d5-1" class="text-xs font-bold mt-2"></div>
+            </div>
+
+            <!-- Bài 2 (Bài 13 Log) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-extrabold">Bài 2</span>
+                <span class="text-xs font-bold text-slate-500">(Bài 13 Log • 10 điểm)</span>
+              </div>
+              <p class="text-sm text-slate-800 leading-relaxed mb-3">
+                Biết \(\log_7 x = 5\log_{\sqrt{7}} a - 2\log_7 b^3 + \log_{49}\sqrt{a} - 1\) (\(a, b > 0\)). Khi biểu diễn \(x = \dfrac{a^p}{7 \cdot b^q}\), hãy tìm \(p\) và \(q\).
+              </p>
+
+              <div class="grid grid-cols-2 gap-3 mb-3">
+                <div>
+                  <label for="d5-q2a" class="block text-xs font-bold text-slate-600 mb-1">Số mũ \(p\) (VD: 41/4):</label>
+                  <input id="d5-q2a" type="text" placeholder="Nhập p..." class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-400">
+                </div>
+                <div>
+                  <label for="d5-q2b" class="block text-xs font-bold text-slate-600 mb-1">Số mũ \(q\):</label>
+                  <input id="d5-q2b" type="text" placeholder="Nhập q..." class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-400">
+                </div>
+              </div>
+
+              <textarea rows="2" placeholder="Ghi tóm tắt các bước đưa toàn bộ về cơ số 7..." class="w-full p-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-300"></textarea>
+              <div id="fb-d5-2" class="text-xs font-bold mt-2"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CHÂN PHIẾU HỌC TẬP & TỰ ĐÁNH GIÁ -->
+        <footer class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-2 flex-1 w-full">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700">
+              <span>Tự đánh giá mức độ làm bài tập:</span>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="self_eval" class="accent-indigo-600"> Cần luyện thêm</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="self_eval" class="accent-indigo-600"> Đã nắm vững</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="self_eval" class="accent-indigo-600"> Giải thành thạo</label>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-600">
+              <span class="font-bold shrink-0">Bài tập em còn vướng mắc:</span>
+              <input type="text" placeholder="Ghi lại số bài hoặc bước biến đổi em muốn thầy/cô giải đáp..." class="w-full border-b border-dashed border-slate-300 focus:border-indigo-500 focus:outline-none py-0.5 text-xs">
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-xs font-black text-indigo-800">Thiết kế bởi CasioPro Datdong</div>
+            <div class="text-[11px] text-slate-400">Chủ đề 01 • Phần Bài Tập Lũy thừa &amp; Lôgarit</div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL PHÓNG TO MÃ QR -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-100 relative">
+      <button onclick="closeQrModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl mx-auto mb-3">
+        <i class="fa-solid fa-qrcode"></i>
+      </div>
+      <h3 class="text-lg font-black text-slate-900">Quét Mã QR Vào Làm Bài</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4">Học sinh mở Camera hoặc Zalo để quét mã và thực hiện phiếu học tập ngay trên điện thoại.</p>
+
+      <div id="modal-qrcode-container" class="inline-flex p-3 bg-white rounded-2xl border-2 border-indigo-100 shadow-inner mb-3"></div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 mb-4">
+        <p id="qr-url-text" class="text-[10px] text-slate-500 break-all font-mono"></p>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="copyShareUrl()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+          <i class="fa-regular fa-copy mr-1"></i> Sao chép liên kết
+        </button>
+        <button onclick="closeQrModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THÔNG BÁO TÙY CHỈNH (KHÔNG DÙNG ALERT) -->
+  <div id="messageModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-100">
+      <div id="msg-icon-box" class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner">
+        <i id="msg-icon" class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3 id="msg-title" class="text-lg font-black text-slate-900">Thông báo</h3>
+      <p id="msg-body" class="text-xs sm:text-sm text-slate-600 mt-2 whitespace-pre-line leading-relaxed"></p>
+      <button onclick="closeMessageModal()" class="mt-5 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
+        Đã hiểu
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================
+       1. HỆ THỐNG ÂM THANH TƯƠNG TÁC (TONE.JS)
+       ========================================================== */
+    let soundEnabled = true;
+    let synth = null;
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btn-sound');
+      if (btn) {
+        btn.innerHTML = soundEnabled
+          ? '<i class="fa-solid fa-volume-high"></i>'
+          : '<i class="fa-solid fa-volume-xmark text-slate-400"></i>';
+      }
+    }
+
+    function playTone(type) {
+      if (!soundEnabled || typeof Tone === 'undefined') return;
+      try {
+        if (Tone.context && Tone.context.state !== 'running') {
+          Tone.start();
+        }
+        if (!synth) {
+          synth = new Tone.PolySynth(Tone.Synth).toDestination();
+          synth.volume.value = -10;
+        }
+        if (type === 'click') {
+          synth.triggerAttackRelease("C5", "32n");
+        } else if (type === 'correct') {
+          synth.triggerAttackRelease(["C5", "E5", "G5"], "16n");
+        } else if (type === 'wrong') {
+          synth.triggerAttackRelease(["A3", "Ab3"], "8n");
+        } else if (type === 'complete') {
+          const now = Tone.now();
+          synth.triggerAttackRelease("C5", "16n", now);
+          synth.triggerAttackRelease("E5", "16n", now + 0.1);
+          synth.triggerAttackRelease("G5", "16n", now + 0.2);
+          synth.triggerAttackRelease("C6", "8n", now + 0.3);
+        }
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt chặn audio trước tương tác
+      }
+    }
+
+    /* ==========================================================
+       2. HỆ THỐNG KHÓA / MỞ BÀI LÀM & THẺ LẬT 3D
+       ========================================================== */
+    function startQuiz() {
+      const nameInput = document.getElementById('student_name');
+      const classInput = document.getElementById('student_class');
+      const sttInput = document.getElementById('student_stt');
+      const errBox = document.getElementById('student-error');
+
+      const hoTen = nameInput ? nameInput.value.trim() : '';
+      const lop = classInput ? classInput.value.trim() : '';
+      const stt = sttInput ? sttInput.value.trim() : '';
+
+      // Kiểm tra bắt buộc điền đủ 3 trường thông tin
+      if (!hoTen || !lop || !stt) {
+        if (errBox) errBox.classList.remove('hidden');
+        [nameInput, classInput, sttInput].forEach(inp => {
+          if (!inp) return;
+          if (!inp.value.trim()) {
+            inp.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+          } else {
+            inp.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+          }
+        });
+        playTone('wrong');
+        return;
+      }
+
+      // Đã nhập đủ: ẩn báo lỗi và khóa chỉnh sửa thông tin
+      if (errBox) errBox.classList.add('hidden');
+      [nameInput, classInput, sttInput].forEach(inp => {
+        if (!inp) return;
+        inp.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+        inp.disabled = true;
+        inp.classList.add('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
+      });
+
+      // Mở khóa khu vực phiếu bài tập
+      const overlay = document.getElementById('quiz-lock-overlay');
+      const quizContainer = document.getElementById('quiz-container');
+      if (overlay) overlay.classList.add('hidden');
+      if (quizContainer) {
+        quizContainer.classList.remove('opacity-50', 'blur-[2px]', 'pointer-events-none');
+      }
+
+      // Kích hoạt nút Chấm Điểm trên thanh Header
+      const checkBtn = document.getElementById('btn-check-worksheet');
+      if (checkBtn) {
+        checkBtn.disabled = false;
+        checkBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      // Cập nhật trạng thái nút Bắt đầu
+      const startBtn = document.getElementById('btn-start-quiz');
+      if (startBtn) {
+        startBtn.disabled = true;
+        startBtn.innerHTML = '<i class="fa-solid fa-unlock-keyhole"></i> Đang làm bài...';
+        startBtn.classList.remove('from-emerald-500', 'to-teal-600', 'hover:from-emerald-600', 'hover:to-teal-700');
+        startBtn.classList.add('bg-slate-400', 'cursor-default');
+      }
+
+      playTone('correct');
+      if (quizContainer) {
+        quizContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function flipCard(cardEl) {
+      cardEl.classList.toggle('flipped');
+      playTone('click');
+    }
+
+    function toggleFlashcards() {
+      const grid = document.getElementById('flashcards-grid');
+      const btn = document.getElementById('btn-toggle-cards');
+      if (!grid || !btn) return;
+      const isHidden = grid.classList.toggle('hidden');
+      btn.innerHTML = isHidden
+        ? '<i class="fa-solid fa-eye mr-1"></i> Mở thẻ chiến thuật'
+        : '<i class="fa-solid fa-eye-slash mr-1"></i> Thu gọn thẻ';
+      playTone('click');
+    }
+
+    /* ==========================================================
+       3. HỘP THOẠI THÔNG BÁO TÙY CHỈNH (KHÔNG DÙNG ALERT)
+       ========================================================== */
+    function showMessageModal(title, body, type = 'success') {
+      const modal = document.getElementById('messageModal');
+      const iconBox = document.getElementById('msg-icon-box');
+      const icon = document.getElementById('msg-icon');
+      document.getElementById('msg-title').innerText = title;
+      document.getElementById('msg-body').innerText = body;
+
+      if (type === 'error') {
+        iconBox.className = 'w-14 h-14 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner';
+        icon.className = 'fa-solid fa-triangle-exclamation';
+      } else {
+        iconBox.className = 'w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner';
+        icon.className = 'fa-solid fa-circle-check';
+      }
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeMessageModal() {
+      const modal = document.getElementById('messageModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    /* ==========================================================
+       4. ĐẤU TRƯỜNG 12 BÀI TẬP & PHÒNG PHÂN TÍCH TỪNG BƯỚC
+       ========================================================== */
+    const blitzQuestions = [
+      { q: "Bài 1a: Điều kiện để biểu thức \\((x^2 - 3x + 1)^{-3}\\) có nghĩa là:", opts: ["\\(x^2 - 3x + 1 > 0\\)", "\\(x^2 - 3x + 1 \\ne 0\\)", "\\(x^2 - 3x + 1 \\ge 0\\)", "\\(\\forall x \\in \\mathbb{R}\\)"], ans: 1, hint: "Số mũ -3 là số nguyên âm nên cơ số chỉ cần khác 0." },
+      { q: "Bài 1b: Điều kiện để biểu thức \\((x - 3)^{\\frac{\\pi}{2}}\\) có nghĩa là:", opts: ["\\(x \\ge 3\\)", "\\(x \\ne 3\\)", "\\(x > 3\\)", "\\(x < 3\\)"], ans: 2, hint: "Số mũ π/2 không nguyên nên cơ số phải dương: x - 3 > 0." },
+      { q: "Bài 3b: Viết \\(\\sqrt[5]{\\dfrac{1}{27}}\\) dưới dạng lũy thừa cơ số \\(3\\):", opts: ["\\(3^{\\frac{3}{5}}\\)", "\\(3^{-\\frac{3}{5}}\\)", "\\(3^{-\\frac{5}{3}}\\)", "\\(3^{\\frac{5}{3}}\\)"], ans: 1, hint: "1/27 = 3^(-3), lấy căn bậc 5 được 3^(-3/5)." },
+      { q: "Bài 4a: Viết \\(A = 3\\cdot\\sqrt{3}\\cdot\\sqrt[4]{3}\\cdot\\sqrt[8]{3}\\) về một lũy thừa của \\(3\\):", opts: ["\\(3^{\\frac{15}{8}}\\)", "\\(3^{\\frac{7}{8}}\\)", "\\(3^{\\frac{13}{8}}\\)", "\\(3^2\\)"], ans: 0, hint: "Cộng số mũ: 1 + 1/2 + 1/4 + 1/8 = 15/8." },
+      { q: "Bài 4b: Với \\(a > 0\\), rút gọn \\(B = \\sqrt{a\\sqrt{a\\sqrt{a}}}\\) ta được:", opts: ["\\(a^{\\frac{3}{8}}\\)", "\\(a^{\\frac{5}{8}}\\)", "\\(a^{\\frac{7}{8}}\\)", "\\(a^{\\frac{1}{8}}\\)"], ans: 2, hint: "Cộng mũ từ ngoài vào trong: 1/2 + 1/4 + 1/8 = 7/8." },
+      { q: "Bài 5b: Với \\(a > 0\\), rút gọn \\(a^{\\frac{2}{3}} \\cdot a^{\\frac{1}{4}} : a^{\\frac{1}{6}}\\) ta được:", opts: ["\\(a^{\\frac{11}{12}}\\)", "\\(a^{\\frac{3}{4}}\\)", "\\(a^{\\frac{5}{6}}\\)", "\\(a^{\\frac{7}{12}}\\)"], ans: 1, hint: "2/3 + 1/4 - 1/6 = (8 + 3 - 2)/12 = 9/12 = 3/4." },
+      { q: "Bài 1c (Log): Giá trị của \\(\\log_3\\sqrt{5} - \\dfrac{1}{2}\\log_3 15\\) bằng:", opts: ["\\(\\dfrac{1}{2}\\)", "\\(-1\\)", "\\(-\\dfrac{1}{2}\\)", "\\(0\\)"], ans: 2, hint: "1/2·log₃(5/15) = 1/2·log₃(1/3) = -1/2." },
+      { q: "Bài 2b (Log): Giá trị của \\(\\log_{25}\\dfrac{1}{\\sqrt{5}}\\) bằng:", opts: ["\\(-\\dfrac{1}{4}\\)", "\\(-\\dfrac{1}{2}\\)", "\\(\\dfrac{1}{4}\\)", "\\(-1\\)"], ans: 0, hint: "log_(5²)(5^(-1/2)) = (-1/2)/2 = -1/4." },
+      { q: "Bài 2c (Log): Giá trị của \\(\\log_2 3 \\cdot \\log_9\\sqrt{5} \\cdot \\log_5 4\\) bằng:", opts: ["\\(1\\)", "\\(2\\)", "\\(\\dfrac{1}{4}\\)", "\\(\\dfrac{1}{2}\\)"], ans: 3, hint: "log₂3 · (1/4)log₃5 · 2log₅2 = 2/4 = 1/2." },
+      { q: "Bài 3a (Log): Giá trị của \\(A = \\log_{\\frac{1}{4}}(\\log_3 4 \\cdot \\log_2 3)\\) bằng:", opts: ["\\(-\\dfrac{1}{2}\\)", "\\(\\dfrac{1}{2}\\)", "\\(-2\\)", "\\(2\\)"], ans: 0, hint: "log₃4 · log₂3 = log₂4 = 2 ⇒ log_(1/4)(2) = -1/2." },
+      { q: "Bài 4b (Log): Điều kiện để \\(\\log_{x+1} 5\\) có nghĩa là:", opts: ["\\(x > -1\\)", "\\(x > -1\\) và \\(x \\ne 0\\)", "\\(x > 0\\)", "\\(x \\ne 0\\)"], ans: 1, hint: "Cơ số x + 1 > 0 và x + 1 ≠ 1 ⇔ x > -1 và x ≠ 0." },
+      { q: "Bài 7 (Log): Cho \\(\\log_a x = 3,\\ \\log_b x = 4\\) (\\(a, b > 1\\)). Giá trị \\(\\log_{ab} x\\) bằng:", opts: ["\\(7\\)", "\\(\\dfrac{7}{12}\\)", "\\(\\dfrac{12}{7}\\)", "\\(12\\)"], ans: 2, hint: "log_(ab)x = 1 / (log_x a + log_x b) = 1 / (1/3 + 1/4) = 12/7." }
+    ];
+
+    let blitzIdx = 0;
+    let blitzStreak = 0;
+    let blitzBest = 0;
+    let blitzAnswered = false;
+
+    function renderBlitzQuestion() {
+      const item = blitzQuestions[blitzIdx];
+      blitzAnswered = false;
+      document.getElementById('blitz-index').innerText = blitzIdx + 1;
+      document.getElementById('blitz-prompt').innerHTML = item.q;
+      document.getElementById('blitz-feedback').innerHTML = '';
+
+      const optsContainer = document.getElementById('blitz-options');
+      optsContainer.innerHTML = item.opts.map((opt, idx) => `
+        <button onclick="selectBlitzOption(${idx}, this)" class="blitz-opt-btn p-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm sm:text-base transition text-center">
+          ${opt}
+        </button>
+      `).join('');
+
+      renderMathFormulas(document.getElementById('panel-blitz'));
+    }
+
+    function selectBlitzOption(idx, btnEl) {
+      if (blitzAnswered) return;
+      blitzAnswered = true;
+      const item = blitzQuestions[blitzIdx];
+      const allBtns = document.querySelectorAll('.blitz-opt-btn');
+
+      if (idx === item.ans) {
+        blitzStreak++;
+        if (blitzStreak > blitzBest) blitzBest = blitzStreak;
+        btnEl.classList.remove('bg-white/10', 'border-white/20');
+        btnEl.classList.add('bg-emerald-500', 'border-emerald-300', 'text-white');
+        document.getElementById('blitz-feedback').innerHTML = `<span class="text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i> Chính xác! ${item.hint}</span>`;
+        playTone('correct');
+      } else {
+        blitzStreak = 0;
+        btnEl.classList.remove('bg-white/10', 'border-white/20');
+        btnEl.classList.add('bg-rose-500', 'border-rose-300', 'text-white');
+        allBtns[item.ans].classList.remove('bg-white/10', 'border-white/20');
+        allBtns[item.ans].classList.add('bg-emerald-600/80', 'border-emerald-300');
+        document.getElementById('blitz-feedback').innerHTML = `<span class="text-rose-300"><i class="fa-solid fa-circle-xmark mr-1"></i> Gợi ý: ${item.hint}</span>`;
+        playTone('wrong');
+      }
+
+      document.getElementById('blitz-streak').innerText = blitzStreak;
+      document.getElementById('blitz-best').innerText = blitzBest;
+    }
+
+    function nextBlitzQuestion() {
+      blitzIdx = (blitzIdx + 1) % blitzQuestions.length;
+      renderBlitzQuestion();
+      playTone('click');
+    }
+
+    /* Chuyển đổi Tab Phòng Luyện Tập */
+    function switchLabTab(tabName) {
+      document.querySelectorAll('.lab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.lab-tab').forEach(b => {
+        b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+        b.classList.add('bg-slate-100', 'text-slate-600');
+      });
+
+      const panel = document.getElementById('panel-' + tabName);
+      const tabBtn = document.getElementById('tab-' + tabName);
+      if (panel) panel.classList.remove('hidden');
+      if (tabBtn) {
+        tabBtn.classList.remove('bg-slate-100', 'text-slate-600');
+        tabBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+      }
+
+      if (tabName === 'nested') renderNestedSteps();
+      if (tabName === 'domain') updateDomainLab();
+      if (tabName === 'param') renderMathFormulas(panel);
+      playTone('click');
+    }
+
+    /* Phòng luyện tập 2: Giải từng bước Bài 4 (Căn lồng nhau & Lũy thừa) */
+    const nestedProblems = [
+      {
+        steps: [
+          { title: "Bước 1: Đưa các căn thức về lũy thừa số mũ hữu tỉ", body: "\\(A = 3^1 \\cdot 3^{\\frac{1}{2}} \\cdot 3^{\\frac{1}{4}} \\cdot 3^{\\frac{1}{8}}\\)" },
+          { title: "Bước 2: Áp dụng công thức nhân các lũy thừa cùng cơ số", body: "\\(A = 3^{1 + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8}} = 3^{\\frac{8 + 4 + 2 + 1}{8}}\\)" },
+          { title: "Bước 3: Kết quả rút gọn cuối cùng", body: "\\(A = 3^{\\frac{15}{8}}\\)" }
+        ]
+      },
+      {
+        steps: [
+          { title: "Bước 1: Biến đổi từ dấu căn trong cùng ra ngoài", body: "\\(\\sqrt{a\\sqrt{a\\sqrt{a}}} = \\sqrt{a\\sqrt{a \\cdot a^{\\frac{1}{2}}}} = \\sqrt{a\\sqrt{a^{\\frac{3}{2}}}}\\)" },
+          { title: "Bước 2: Tiếp tục gom dấu căn thứ hai", body: "\\(= \\sqrt{a \\cdot a^{\\frac{3}{4}}} = \\sqrt{a^{1 + \\frac{3}{4}}} = \\sqrt{a^{\\frac{7}{4}}}\\)" },
+          { title: "Bước 3: Khử dấu căn ngoài cùng", body: "\\(B = \\left(a^{\\frac{7}{4}}\\right)^{\\frac{1}{2}} = a^{\\frac{7}{8}}\\)" }
+        ]
+      },
+      {
+        steps: [
+          { title: "Bước 1: Gom tử số về một lũy thừa của a", body: "Tử số \\(= a^{\\frac{1}{2}} \\cdot a^{\\frac{1}{3}} \\cdot a^{\\frac{1}{4}} = a^{\\frac{6 + 4 + 3}{12}} = a^{\\frac{13}{12}}\\)" },
+          { title: "Bước 2: Gom mẫu số về một lũy thừa của a", body: "Mẫu số \\(= a^{\\frac{3}{5}} \\cdot a^{\\frac{2}{5}} = a^{\\frac{5}{5}} = a^1\\)" },
+          { title: "Bước 3: Chia hai lũy thừa cùng cơ số", body: "\\(C = \\dfrac{a^{\\frac{13}{12}}}{a^1} = a^{\\frac{13}{12} - 1} = a^{\\frac{1}{12}}\\)" }
+        ]
+      },
+      {
+        steps: [
+          { title: "Bước 1: Xử lý cụm căn trong cùng", body: "\\(\\sqrt[3]{x\\sqrt{x}} = \\sqrt[3]{x^{\\frac{3}{2}}} = x^{\\frac{1}{2}}\\)" },
+          { title: "Bước 2: Nhân với x trong căn bậc 5", body: "\\(\\sqrt[5]{x \\cdot x^{\\frac{1}{2}}} = \\sqrt[5]{x^{\\frac{3}{2}}} = x^{\\frac{3}{10}}\\)" },
+          { title: "Bước 3: Nhân với x bên ngoài", body: "\\(D = x^1 \\cdot x^{\\frac{3}{10}} = x^{\\frac{13}{10}}\\)" }
+        ]
+      },
+      {
+        steps: [
+          { title: "Bước 1: Cộng số mũ bên trong căn bậc 5", body: "\\(\\sqrt{x}\\cdot\\sqrt[3]{x}\\cdot\\sqrt[6]{x^5} = x^{\\frac{1}{2} + \\frac{1}{3} + \\frac{5}{6}} = x^{\\frac{10}{6}} = x^{\\frac{5}{3}}\\)" },
+          { title: "Bước 2: Lấy căn bậc 5 của biểu thức vừa tìm", body: "\\(\\sqrt[5]{x^{\\frac{5}{3}}} = \\left(x^{\\frac{5}{3}}\\right)^{\\frac{1}{5}} = x^{\\frac{1}{3}}\\)" },
+          { title: "Bước 3: Thực hiện phép chia lũy thừa", body: "\\(E = x^{\\frac{1}{3}} : x^{\\frac{11}{6}} = x^{\\frac{2 - 11}{6}} = x^{-\\frac{3}{2}}\\)" }
+        ]
+      }
+    ];
+
+    let currentNestedIdx = 0;
+    let currentNestedStep = 1;
+
+    function selectNestedProblem(idx) {
+      currentNestedIdx = idx;
+      currentNestedStep = 1;
+      document.querySelectorAll('.nested-sel-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'nested-sel-btn w-full text-left p-3 rounded-xl border-2 border-indigo-500 bg-indigo-50 text-xs font-bold text-indigo-900 transition';
+        } else {
+          btn.className = 'nested-sel-btn w-full text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition';
+        }
+      });
+      renderNestedSteps();
+      playTone('click');
+    }
+
+    function renderNestedSteps() {
+      const prob = nestedProblems[currentNestedIdx];
+      const container = document.getElementById('nested-steps-container');
+      const badge = document.getElementById('nested-step-badge');
+      const nextBtn = document.getElementById('btn-next-nested');
+
+      badge.innerText = `Bước ${currentNestedStep} / ${prob.steps.length}`;
+      container.innerHTML = prob.steps.slice(0, currentNestedStep).map((st, idx) => `
+        <div class="p-3.5 rounded-xl ${idx === prob.steps.length - 1 ? 'bg-emerald-50 border-2 border-emerald-300' : 'bg-white border border-slate-200'}">
+          <div class="text-[11px] font-extrabold uppercase ${idx === prob.steps.length - 1 ? 'text-emerald-700' : 'text-indigo-600'} mb-1">${st.title}</div>
+          <div class="text-sm sm:text-base font-bold text-slate-900">${st.body}</div>
+        </div>
+      `).join('');
+
+      if (currentNestedStep >= prob.steps.length) {
+        nextBtn.disabled = true;
+        nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        nextBtn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Đã hoàn thành';
+      } else {
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        nextBtn.innerHTML = 'Xem bước tiếp theo <i class="fa-solid fa-chevron-right ml-1"></i>';
+      }
+
+      renderMathFormulas(container);
+    }
+
+    function revealNextNestedStep() {
+      const prob = nestedProblems[currentNestedIdx];
+      if (currentNestedStep < prob.steps.length) {
+        currentNestedStep++;
+        renderNestedSteps();
+        playTone(currentNestedStep === prob.steps.length ? 'correct' : 'click');
+      }
+    }
+
+    function resetNestedSteps() {
+      currentNestedStep = 1;
+      renderNestedSteps();
+      playTone('click');
+    }
+
+    /* Phòng luyện tập 3: Máy thử Điều kiện xác định (Bài 1 & Bài 4) */
+    function updateDomainLab() {
+      const expr = document.getElementById('select-domain-expr').value;
+      const x = parseFloat(document.getElementById('slider-domain-x').value);
+      document.getElementById('val-domain-x').innerText = x;
+
+      const ruleBox = document.getElementById('domain-rule-box');
+      const badge = document.getElementById('domain-status-badge');
+      const detail = document.getElementById('domain-detail-calc');
+
+      let isValid = false;
+      let ruleHtml = '';
+      let detailHtml = '';
+
+      if (expr === 'p1b') {
+        const base = x - 3;
+        isValid = base > 0;
+        ruleHtml = 'Số mũ \\(\\frac{\\pi}{2}\\) không nguyên nên cần \\(x - 3 > 0 \\Leftrightarrow \\mathbf{x > 3}\\).';
+        detailHtml = `<div>• Cơ số \\(x - 3 = ${x} - 3 = \\mathbf{${base.toFixed(2)}}\\)</div>
+                      <div>• Kiểm tra \\(x - 3 > 0\\): <strong>${isValid ? 'Thỏa mãn' : 'Không thỏa mãn'}</strong></div>`;
+      } else if (expr === 'p1c') {
+        const poly = 2 * x * x - 7 * x + 5;
+        const rad = 5 - x;
+        const ok1 = poly > 0;
+        const ok2 = rad >= 0;
+        isValid = ok1 && ok2;
+        ruleHtml = 'Cần đồng thời \\(2x^2 - 7x + 5 > 0\\) và \\(5 - x \\ge 0 \\Leftrightarrow \\mathbf{x \\in (-\\infty; 1) \\cup (2,5; 5]}\\).';
+        detailHtml = `<div>• \\(2x^2 - 7x + 5 = \\mathbf{${poly.toFixed(2)}}\\) (${ok1 ? '<span class="text-emerald-600 font-bold">> 0 (Đạt)</span>' : '<span class="text-rose-600 font-bold">≤ 0 (Loại)</span>'})</div>
+                      <div>• \\(5 - x = \\mathbf{${rad.toFixed(2)}}\\) (${ok2 ? '<span class="text-emerald-600 font-bold">≥ 0 (Đạt)</span>' : '<span class="text-rose-600 font-bold">< 0 (Loại)</span>'})</div>`;
+      } else if (expr === 'l4b') {
+        const base = x + 1;
+        const ok1 = base > 0;
+        const ok2 = Math.abs(base - 1) > 1e-9;
+        isValid = ok1 && ok2;
+        ruleHtml = 'Cơ số \\(x + 1 > 0\\) và \\(x + 1 \\ne 1 \\Leftrightarrow \\mathbf{x > -1\\text{ và }x \\ne 0}\\).';
+        detailHtml = `<div>• Cơ số \\(x + 1 = \\mathbf{${base.toFixed(2)}}\\)</div>
+                      <div>• Điều kiện \\(x + 1 > 0\\): ${ok1 ? '<span class="text-emerald-600 font-bold">Đạt</span>' : '<span class="text-rose-600 font-bold">Loại</span>'} &nbsp;|&nbsp; Điều kiện \\(x + 1 \\ne 1\\): ${ok2 ? '<span class="text-emerald-600 font-bold">Đạt</span>' : '<span class="text-rose-600 font-bold">Loại (bằng 1)</span>'}</div>`;
+      } else {
+        const base = x - 2;
+        const arg = -3 * x * x + 5 * x + 8;
+        const ok1 = base > 0 && Math.abs(base - 1) > 1e-9;
+        const ok2 = arg > 0;
+        isValid = ok1 && ok2;
+        ruleHtml = 'Cần \\(x - 2 > 0,\\ x - 2 \\ne 1\\) và \\(-3x^2 + 5x + 8 > 0 \\Leftrightarrow \\mathbf{2 < x < \\dfrac{8}{3} \\approx 2,67}\\).';
+        detailHtml = `<div>• Cơ số \\(x - 2 = \\mathbf{${base.toFixed(2)}}\\) (${ok1 ? '<span class="text-emerald-600 font-bold">> 0 và ≠ 1 (Đạt)</span>' : '<span class="text-rose-600 font-bold">Không hợp lệ</span>'})</div>
+                      <div>• Biểu thức trong log: \\(-3x^2 + 5x + 8 = \\mathbf{${arg.toFixed(2)}}\\) (${ok2 ? '<span class="text-emerald-600 font-bold">> 0 (Đạt)</span>' : '<span class="text-rose-600 font-bold">≤ 0 (Loại)</span>'})</div>`;
+      }
+
+      ruleBox.innerHTML = ruleHtml;
+      detail.innerHTML = detailHtml;
+
+      if (isValid) {
+        badge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-black mb-3 bg-emerald-100 text-emerald-700 border border-emerald-300';
+        badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Biểu thức CÓ NGHĨA tại x = ${x}`;
+      } else {
+        badge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-black mb-3 bg-rose-100 text-rose-700 border border-rose-300';
+        badge.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Biểu thức KHÔNG CÓ NGHĨA tại x = ${x}`;
+      }
+
+      renderMathFormulas(document.getElementById('panel-domain'));
+    }
+
+    /* ==========================================================
+       5. MÃ QR CHIA SẺ BÀI TẬP
+       ========================================================== */
+    function initQrCodes() {
+      if (typeof QRCode === 'undefined') return;
+      const currentUrl = window.location.href;
+      const urlTextEl = document.getElementById('qr-url-text');
+      if (urlTextEl) urlTextEl.innerText = currentUrl;
+
+      const quickContainer = document.getElementById('quick-qr-code');
+      if (quickContainer) {
+        quickContainer.innerHTML = "";
+        new QRCode(quickContainer, {
+          text: currentUrl,
+          width: 82,
+          height: 82,
+          colorDark: "#312e81",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+
+      const modalContainer = document.getElementById('modal-qrcode-container');
+      if (modalContainer) {
+        modalContainer.innerHTML = "";
+        new QRCode(modalContainer, {
+          text: currentUrl,
+          width: 190,
+          height: 190,
+          colorDark: "#1e1b4b",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById('qrModal');
+      if (modal) modal.classList.remove('hidden');
+      playTone('click');
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qrModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyShareUrl() {
+      const url = window.location.href;
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showMessageModal('Đã sao chép liên kết!', 'Em hoặc thầy/cô có thể dán liên kết này gửi qua Zalo, Messenger để làm bài tập ngay.', 'success');
+      } catch (e) {
+        showMessageModal('Không thể sao chép tự động', 'Vui lòng chọn và sao chép đường dẫn trực tiếp từ hộp thoại mã QR.', 'error');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /* ==========================================================
+       6. HỆ THỐNG CHẤM ĐIỂM TỰ ĐỘNG (THANG ĐIỂM 100)
+       ========================================================== */
+    function normalizeText(str) {
+      return (str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function parseNumericOrFraction(str) {
+      const clean = (str || '').trim().replace(/,/g, '.').replace(/\s+/g, '');
+      if (!clean) return NaN;
+      if (clean.includes('/')) {
+        const parts = clean.split('/');
+        if (parts.length === 2) {
+          const num = parseFloat(parts[0]);
+          const den = parseFloat(parts[1]);
+          if (!isNaN(num) && !isNaN(den) && den !== 0) return num / den;
+        }
+        return NaN;
+      }
+      return parseFloat(clean);
+    }
+
+    function checkAllWorksheet() {
+      let score = 0;
+
+      /* --- DẠNG 1: ĐIỀN KẾT QUẢ RÚT GỌN (4 x 5đ = 20đ) --- */
+      const d1q1 = parseNumericOrFraction(document.getElementById('d1-q1').value);
+      if (Math.abs(d1q1 - 15 / 8) < 0.005) {
+        score += 5;
+        document.getElementById('fb-d1-q1').innerHTML = '<span class="text-emerald-600"><i class="fa-solid fa-check mr-1"></i>Đúng (+5đ)! \\(1 + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} = \\frac{15}{8}\\).</span>';
+      } else {
+        document.getElementById('fb-d1-q1').innerHTML = '<span class="text-rose-600"><i class="fa-solid fa-xmark mr-1"></i>Chưa đúng. Đáp án: \\(k = \\frac{15}{8} = 1,875\\).</span>';
+      }
+
+      const d1q2 = parseNumericOrFraction(document.getElementById('d1-q2').value);
+      if (Math.abs(d1q2 - 7 / 8) < 0.005) {
+        score += 5;
+        document.getElementById('fb-d1-q2').innerHTML = '<span class="text-emerald-600"><i class="fa-solid fa-check mr-1"></i>Đúng (+5đ)! \\(\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} = \\frac{7}{8}\\).</span>';
+      } else {
+        document.getElementById('fb-d1-q2').innerHTML = '<span class="text-rose-600"><i class="fa-solid fa-xmark mr-1"></i>Chưa đúng. Đáp án: \\(k = \\frac{7}{8} = 0,875\\).</span>';
+      }
+
+      const d1q3 = parseNumericOrFraction(document.getElementById('d1-q3').value);
+      if (Math.abs(d1q3 - 3 / 4) < 0.005) {
+        score += 5;
+        document.getElementById('fb-d1-q3').innerHTML = '<span class="text-emerald-600"><i class="fa-solid fa-check mr-1"></i>Đúng (+5đ)! \\(\\frac{2}{3} + \\frac{1}{4} - \\frac{1}{6} = \\frac{9}{12} = \\frac{3}{4}\\).</span>';
+      } else {
+        document.getElementById('fb-d1-q3').innerHTML = '<span class="text-rose-600"><i class="fa-solid fa-xmark mr-1"></i>Chưa đúng. Đáp án: \\(k = \\frac{3}{4} = 0,75\\).</span>';
+      }
+
+      const d1q4 = parseNumericOrFraction(document.getElementById('d1-q4').value);
+      if (Math.abs(d1q4 - (-0.5)) < 0.005) {
+        score += 5;
+        document.getElementById('fb-d1-q4').innerHTML = '<span class="text-emerald-600"><i class="fa-solid fa-check mr-1"></i>Đúng (+5đ)! \\(\\frac{1}{2}\\log_3\\frac{5}{15} = \\frac{1}{2}\\log_3\\frac{1}{3} = -\\frac{1}{2}\\).</span>';
+      } else {
+        document.getElementById('fb-d1-q4').innerHTML = '<span class="text-rose-600"><i class="fa-solid fa-xmark mr-1"></i>Chưa đúng. Đáp án: \\(-\\frac{1}{2}\\) (hay \\(-0,5\\)).</span>';
+      }
+
+      /* --- DẠNG 2: GHÉP ĐÔI (8 cặp x 2.5đ = 20đ) --- */
+      const match1Keys = { 'd2-1-1': 'b', 'd2-1-2': 'd', 'd2-1-3': 'a', 'd2-1-4': 'c' };
+      let m1Correct = 0;
+      Object.keys(match1Keys).forEach(id => {
+        const el = document.getElementById(id);
+        if (el.value === match1Keys[id]) {
+          m1Correct++;
+          el.classList.add('border-emerald-500', 'bg-emerald-50');
+          el.classList.remove('border-rose-500', 'bg-rose-50');
+        } else {
+          el.classList.add('border-rose-500', 'bg-rose-50');
+          el.classList.remove('border-emerald-500', 'bg-emerald-50');
+        }
+      });
+      score += m1Correct * 2.5;
+      document.getElementById('fb-d2-1').innerHTML = m1Correct === 4
+        ? '<span class="text-emerald-600"><i class="fa-solid fa-check mr-1"></i>Xuất sắc! Ghép đúng 4/4 (+10đ).</span>'
+        : `<span class="text-amber-700">Đúng ${m1Correct}/4 cặp (+${m1Correct * 2.5}đ). Đáp án đúng: 1-b, 2-d, 3-a, 4-c.</span>`;
+
+      const match2Keys = { 'd2-2-1': 'c', 'd2-2-2': 'a', 'd2-2-3': 'd', 'd2-2-4': 'b' };
+      let m2Correct = 0;
+      Object.keys(match2Keys).forEach(id => {
+        const el = document.getElementById(id);
+        if (el.value === match2Keys[id]) {
+          m2Correct++;
+          el.classList.add('border-emerald-500', 'bg-emerald-50');
+          el.classList.remove('border-rose-500', 'bg-rose-50');
+        } else {
+          el.classList.add('border-rose-500', 'bg-rose-50');
+          el.classList.remove('border-emerald-500', 'bg-emerald-50');
+        }
+      });
+      score += m2Correct * 2.5;
+      document.getElementById('fb-d2-2').innerHTML = m2Correct === 4
+        ? '<span class="text-emerald-600"><i class="fa-solid fa-check mr-1"></i>Xuất sắc! Ghép đúng 4/4 (+10đ).</span>'
+        : `<span class="text-amber-700">Đúng ${m2Correct}/4 cặp (+${m2Correct * 2.5}đ). Đáp án đúng: 1-c, 2-a, 3-d, 4-b.</span>`;
+
+      /* --- DẠNG 3: ĐÚNG / SAI (8 ý x 2.5đ = 20đ) --- */
+      const tfKeys1 = { tf1a: 'T', tf1b: 'F', tf1c: 'T', tf1d: 'T' };
+      let tf1Correct = 0;
+      Object.keys(tfKeys1).forEach(name => {
+        const chosen = document.querySelector(`input[name="${name}"]:checked`);
+        const row = document.getElementById('row-tf-' + name.slice(2));
+        if (chosen && chosen.value === tfKeys1[name]) {
+          tf1Correct++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/50');
+          row.classList.remove('border-rose-400', 'bg-rose-50/50');
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/50');
+          row.classList.remove('border-emerald-400', 'bg-emerald-50/50');
+        }
+      });
+      score += tf1Correct * 2.5;
+      document.getElementById('fb-d3-1').innerHTML = `<span class="${tf1Correct === 4 ? 'text-emerald-600' : 'text-amber-700'}">Đúng ${tf1Correct}/4 ý (+${tf1Correct * 2.5}đ). Đáp án: a) Đúng, b) Sai (phải là \\(x > 3\\)), c) Đúng, d) Đúng.</span>`;
+
+      const tfKeys2 = { tf2a: 'T', tf2b: 'T', tf2c: 'F', tf2d: 'T' };
+      let tf2Correct = 0;
+      Object.keys(tfKeys2).forEach(name => {
+        const chosen = document.querySelector(`input[name="${name}"]:checked`);
+        const row = document.getElementById('row-tf-' + name.slice(2));
+        if (chosen && chosen.value === tfKeys2[name]) {
+          tf2Correct++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/50');
+          row.classList.remove('border-rose-400', 'bg-rose-50/50');
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/50');
+          row.classList.remove('border-emerald-400', 'bg-emerald-50/50');
+        }
+      });
+      score += tf2Correct * 2.5;
+      document.getElementById('fb-d3-2').innerHTML = `<span class="${tf2Correct === 4 ? 'text-emerald-600' : 'text-amber-700'}">Đúng ${tf2Correct}/4 ý (+${tf2Correct * 2.5}đ). Đáp án: a) Đúng, b) Đúng, c) Sai (bằng \\(-\\frac{1}{4}\\)), d) Đúng.</span>`;
+
+      /* --- DẠNG 4: TRẮC NGHIỆM (4 câu x 5đ = 20đ) --- */
+      const mcqConfig = [
+        { name: 'mcq1', ans: 'B', explain: '\\(\\log_3 4\\cdot\\log_2 3 = \\log_2 4 = 2 \\Rightarrow \\log_{\\frac{1}{4}} 2 = -\\frac{1}{2}\\)' },
+        { name: 'mcq2', ans: 'C', explain: '\\(\\log_{ab} x = \\frac{1}{\\log_x a + \\log_x b} = \\frac{1}{\\frac{1}{3} + \\frac{1}{4}} = \\frac{12}{7}\\)' },
+        { name: 'mcq3', ans: 'A', explain: '\\(\\log_6 12 = \\frac{\\log(2^2\\cdot 3)}{\\log(2\\cdot 3)} = \\frac{2a + b}{a + b}\\)' },
+        { name: 'mcq4', ans: 'C', explain: '\\(\\log_5 432 = \\frac{\\log(2^4\\cdot 3^3)}{\\log(10/2)} = \\frac{4a + 3b}{1 - a}\\)' }
+      ];
+
+      mcqConfig.forEach(item => {
+        const chosen = document.querySelector(`input[name="${item.name}"]:checked`);
+        const fb = document.getElementById('fb-' + item.name);
+        if (chosen && chosen.value === item.ans) {
+          score += 5;
+          fb.innerHTML = `<span class="text-emerald-600"><i class="fa-solid fa-check mr-1"></i>Đúng (+5đ)! ${item.explain}.</span>`;
+        } else {
+          fb.innerHTML = `<span class="text-rose-600"><i class="fa-solid fa-xmark mr-1"></i>Chưa đúng. Đáp án ${item.ans}: ${item.explain}.</span>`;
+        }
+      });
+
+      /* --- DẠNG 5: TỰ LUẬN VẬN DỤNG (20đ) --- */
+      let d5p1Score = 0;
+      const term1 = parseNumericOrFraction(document.getElementById('d5-q1a').value);
+      const totalB = parseNumericOrFraction(document.getElementById('d5-q1b').value);
+      if (Math.abs(term1 - 400) < 0.01) d5p1Score += 5;
+      if (Math.abs(totalB - 412) < 0.01) d5p1Score += 5;
+      score += d5p1Score;
+      document.getElementById('fb-d5-1').innerHTML = d5p1Score === 10
+        ? '<span class="text-emerald-600"><i class="fa-solid fa-check mr-1"></i>Xuất sắc (+10đ)! \\(16\\cdot 25 + 4\\cdot 3 = 400 + 12 = 412\\).</span>'
+        : `<span class="text-amber-700">Đạt +${d5p1Score}/10đ. Hướng dẫn: \\(16^{1+\\log_4 5} = 16\\cdot 5^2 = 400\\); \\(4^{\\frac{1}{2}\\log_2 3 + 1} = 3\\cdot 4 = 12 \\Rightarrow B = 412\\).</span>`;
+
+      let d5p2Score = 0;
+      const pVal = parseNumericOrFraction(document.getElementById('d5-q2a').value);
+      const qVal = parseNumericOrFraction(document.getElementById('d5-q2b').value);
+      if (Math.abs(pVal - 41 / 4) < 0.01) d5p2Score += 5;
+      if (Math.abs(qVal - 6) < 0.01) d5p2Score += 5;
+      score += d5p2Score;
+      document.getElementById('fb-d5-2').innerHTML = d5p2Score === 10
+        ? '<span class="text-emerald-600"><i class="fa-solid fa-check mr-1"></i>Xuất sắc (+10đ)! \\(x = \\frac{a^{\\frac{41}{4}}}{7b^6}\\).</span>'
+        : `<span class="text-amber-700">Đạt +${d5p2Score}/10đ. Hướng dẫn: \\(\\log_7 x = 10\\log_7 a - 6\\log_7 b + \\frac{1}{4}\\log_7 a - 1 \\Rightarrow p = \\frac{41}{4} = 10,25;\\ q = 6\\).</span>`;
+
+      /* --- CẬP NHẬT ĐIỂM & DANH HIỆU --- */
+      score = Math.round(score * 10) / 10;
+      window.currentScore = score;
+      document.getElementById('score-display').innerText = score;
+
+      let rank = 'TÂN BINH GIẢI TOÁN';
+      let sub = 'Hãy mở tab Giải từng bước & Chiến thuật để luyện lại nhé!';
+      if (score >= 90) {
+        rank = 'CAO THỦ LŨY THỪA – LÔGARIT';
+        sub = 'Xuất sắc! Em đã chinh phục trọn vẹn phần bài tập!';
+      } else if (score >= 70) {
+        rank = 'CHIẾN BINH GIẢI TOÁN';
+        sub = 'Rất tốt! Chỉ còn vài chỗ tính toán nhỏ cần cẩn thận hơn.';
+      } else if (score >= 50) {
+        rank = 'HỌC VIÊN TIỀM NĂNG';
+        sub = 'Khá tốt! Xem kỹ gợi ý ở các câu chưa đúng để nâng điểm nhé.';
+      }
+
+      document.getElementById('rank-title').innerText = rank;
+      document.getElementById('score-sub').innerText = sub;
+
+      // Hiển thị nút Nộp Bài về Google Sheet
+      const submitBtn = document.getElementById('btn-submit-result');
+      if (submitBtn) submitBtn.classList.remove('hidden');
+
+      // Render lại công thức KaTeX trong các dòng nhận xét
+      renderMathFormulas(document.getElementById('quiz-container'));
+
+      playTone(score >= 50 ? 'complete' : 'wrong');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ==========================================================
+       7. GỬI KẾT QUẢ VỀ GOOGLE SHEET CỦA GIÁO VIÊN
+       ========================================================== */
+    function submitResult() {
+      const hoTen = document.getElementById('student_name').value.trim();
+      const lop = document.getElementById('student_class').value.trim();
+      const stt = document.getElementById('student_stt').value.trim();
+      const score = window.currentScore || 0;
+      const totalScore = 100;
+
+      const timestamp = new Date().toLocaleString("vi-VN");
+      const payload = {
+        timestamp: timestamp,
+        hoTen: hoTen || "Không có",
+        lop: lop || "Không có",
+        stt: stt || "",
+        diem: score,
+        tongDiem: totalScore,
+        tenGame: "GAME MATH - BÀI TẬP LŨY THỪA & LÔGARIT (CĐ1)"
+      };
+
+      const submitBtn = document.getElementById('btn-submit-result');
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi...';
+      submitBtn.disabled = true;
+      submitBtn.classList.remove('animate-pulse');
+
+      fetch("https://script.google.com/macros/s/AKfycbxKGYC7AKG9TBL7EOqO_VB5hXV2-JYvzA2u2VG-g2z7Zg57KodaOMeseM1LS6vh4K08Ng/exec", {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        submitBtn.innerHTML = '<i class="fa-solid fa-check-double"></i> Đã nộp bài';
+        submitBtn.classList.remove('from-rose-500', 'to-rose-600', 'hover:from-rose-600', 'hover:to-rose-700', 'hover:shadow-rose-300');
+        submitBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        playTone('complete');
+        showMessageModal(
+          'Nộp bài thành công!',
+          `Chúc mừng ${hoTen} (Lớp ${lop} - STT ${stt})!\nKết quả của em đã được ghi nhận vào hệ thống Google Sheet.\n\nĐiểm số đạt được: ${score} / ${totalScore}`,
+          'success'
+        );
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        submitBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Lỗi, thử lại';
+        submitBtn.disabled = false;
+        playTone('wrong');
+        showMessageModal(
+          'Lỗi kết nối máy chủ',
+          'Đã xảy ra sự cố khi gửi bài lên hệ thống. Vui lòng kiểm tra kết nối Internet và nhấn nút gửi lại!',
+          'error'
+        );
+      });
+    }
+
+    /* ==========================================================
+       8. RENDER CÔNG THỨC TOÁN HỌC AN TOÀN TRÊN MOBILE/ZALO
+       ========================================================== */
+    function renderMathFormulas(targetElement = document.body, retries = 0) {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(targetElement, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "\\[", right: "\\]", display: true },
+              { left: "\\(", right: "\\)", display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (err) {
+          console.warn("KaTeX render error:", err);
+        }
+      } else if (retries < 25) {
+        setTimeout(() => renderMathFormulas(targetElement, retries + 1), 200);
+      }
+    }
+
+    /* ==========================================================
+       9. KHỞI TẠO TOÀN BỘ ỨNG DỤNG KHI TẢI XONG TRANG
+       ========================================================== */
+    window.onload = function () {
+      initQrCodes();
+      renderBlitzQuestion();
+      renderMathFormulas(document.body);
+    };
+  </script>
+</body>
+</html>
